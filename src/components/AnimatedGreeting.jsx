@@ -1,20 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 
 const AnimatedGreeting = () => {
   const [currentGreeting, setCurrentGreeting] = useState(0);
   const [shouldSlideUp, setShouldSlideUp] = useState(false);
   const [isTextVisible, setIsTextVisible] = useState(true);
-  const location = useLocation();
 
-  useEffect(() => {
-    const handleBeforeUnload = () => {
-      localStorage.removeItem('animationShown');
-    };
+  const [isVisible, setIsVisible] = useState(() => {
+    return !localStorage.getItem('animationShown');
+  });
 
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, []);
+  const greetings = [
+  'Halo',    
+  'Hello',   
+  '你好',     
+  'こんにちは',
+  '안녕하세요', 
+  'Bonjour', 
+  '¡Hola!',  
+  'Ciao',    
+  'Guten Tag',
+  'XD'    
+];
+
 
   useEffect(() => {
     const clearStorage = () => {
@@ -23,7 +30,6 @@ const AnimatedGreeting = () => {
 
     window.addEventListener('beforeunload', clearStorage);
     window.addEventListener('unload', clearStorage);
-    
     window.addEventListener('pagehide', clearStorage);
 
     return () => {
@@ -33,36 +39,30 @@ const AnimatedGreeting = () => {
     };
   }, []);
 
-  const [isVisible, setIsVisible] = useState(() => {
-    const allowedPaths = ['/', '/about', '/project', '/contact'];
-    return allowedPaths.includes(location.pathname) && !localStorage.getItem('animationShown');
-  });
-  
-  const greetings = ['Halo', 'Hello', '你好', 'こんにちは', '안녕하세요', 'Bonjour'];
-
   useEffect(() => {
     if (!isVisible) return;
 
-    
-
     const greetingInterval = setInterval(() => {
-      setCurrentGreeting((prev) => {
-        if (prev === greetings.length - 1) {
+    setCurrentGreeting((prev) => {
+      if (prev === greetings.length - 1) {
+        clearInterval(greetingInterval);
+
+        setTimeout(() => {
+          setIsTextVisible(false);
           setTimeout(() => {
-            setIsTextVisible(false);
+            setShouldSlideUp(true);
             setTimeout(() => {
-              setShouldSlideUp(true);
-              setTimeout(() => {
-                setIsVisible(false);
-                localStorage.setItem('animationShown', 'true');
-              }, 500);
-            }, 300);
+              setIsVisible(false);
+              localStorage.setItem('animationShown', 'true');
+            }, 500);
           }, 300);
-          clearInterval(greetingInterval);
-        }
-        return (prev + 1) % greetings.length;
-      });
-    }, 200);
+        }, 300);
+
+        return prev; 
+      }
+      return prev + 1; 
+    });
+  }, 300); 
 
     return () => clearInterval(greetingInterval);
   }, [isVisible]);

@@ -4,6 +4,10 @@
   padding: 2rem;
   text-align: center;
 } */
+
+html {
+  scroll-behavior: smooth;
+}
  
 
 
@@ -185,6 +189,10 @@ p.fixedPrev {
   background-color: #ffd1b3;
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.fade-image {
+  @apply transition-opacity duration-700 ease-in-out;
 }
 
     /* background: linear-gradient(to bottom, #ffffff, #f8f9fa); */
