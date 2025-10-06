@@ -1,59 +1,140 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import meow from '../assets/img/meow.jpeg';
 import pdf from '../assets/documents/adinshobirin-cv.pdf';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-
+import ScrollFloat from '../components/ScrollFloat';
+import GlareHover from '../components/GlareHover';
+import { animateSentence } from '../utils/animateSentence';
+import { animateWord } from '../utils/animateWord';
+import AnimatedContent from '../components/AnimatedContent';
 
 const About = () => {
-  
+  const [showContent, setShowContent] = useState(false);
+
   useEffect(() => {
-    AOS.init();
+    const hasAnimation = localStorage.getItem('animationShown');
+    const delay = hasAnimation ? 100 : 1600;
+    const timer = setTimeout(() => setShowContent(true), delay);
+    return () => clearTimeout(timer);
   }, []);
 
-  const [showContent, setShowContent] = useState(false);
-  
-    useEffect(() => {
-      const hasAnimation = localStorage.getItem('animationShown');
-      const delay = hasAnimation ? 100 : 1600;
-      
-      const timer = setTimeout(() => setShowContent(true), delay);
-      return () => clearTimeout(timer);
-    }, []);
   return (
-    <>
-      <div className="min-h-screen max-lg:px-4 flex flex-col items-center justify-center pt-24 bg-gradient-to-b from-white to-light-blue dark:from-gray-900 dark:to-gray-800">
-        <div className="max-w-4xl mx-auto">
-          <h1 className={`text-3xl dark:text-white font-semibold opacity-0 mb-4 ${showContent && 'animate-slideUpContent'}`} style={{ animationDelay: '0.3s' }}>About Me </h1>
-          <div className='flex gap-4 flex-wrap items-end'>
-            <div className="about-me sm:flex-1 mb-4">
-              
-              <h2 className={`text-xl font-medium text-blue-600 mb-4 opacity-0 ${showContent && 'animate-slideUpContent'}`} style={{ animationDelay: '0.5s' }}>Hello, I'm Adin Shobirin 👋 </h2>
+    <div className="min-h-screen max-lg:px-4 flex flex-col items-center justify-center pt-24 
+                    bg-gradient-to-b from-white to-light-blue 
+                    dark:from-slate-900 dark:to-gray-800">
+      <div className="max-w-4xl mx-auto">
+        
+        <ScrollFloat
+          animationDuration={1}
+          ease="back.inOut(2)"
+          scrollStart="top bottom"
+          scrollEnd="top top"
+          stagger={0.03}
+          textClassName="!text-3xl sm:!text-5xl font-bold text-dark dark:text-white mb-8"
+        >
+          About Me
+        </ScrollFloat>
 
-              <p className={`text-dark dark:text-white mb-4 opacity-0 ${showContent && 'animate-slideUpContent'}`} style={{ animationDelay: '0.7s' }}>I’m a Web Developer with over <span className='font-bold'>3 years</span> of experience in <span className="font-bold">web</span> and <span className="font-bold">application</span> development. For more than 2 years, I’ve worked in teams to build efficient and scalable digital solutions.</p>
+        <div className="flex flex-wrap items-center">
+          <div className="about-me sm:flex-1 mb-4">
+            
+            <ScrollFloat
+              animationDuration={1.2}
+              ease="back.inOut(2)"
+              scrollStart="top bottom"
+              scrollEnd="bottom center"
+              stagger={0.03}
+              textClassName="text-3xl font-semibold text-left text-dark dark:text-white mb-4 leading-relaxed"
+            >
+              <>
+                {animateSentence("I’m a", "a")} 
 
-              <p className={`text-dark mb-4 dark:text-white opacity-0 ${showContent && 'animate-slideUpContent'}`} style={{ animationDelay: '0.9s' }}>My expertise includes <span className="font-bold">React</span> for frontend, as well as <span className="font-bold">Laravel</span> and <span className="font-bold">Node</span> for backend development. I strive to deliver high-performance and maintainable solutions in every project.</p>
+                <span className="text-blue-600 dark:text-blue-400">
+                  {animateWord("Web", "web")} {animateWord("Developer", "dev")}
+                </span>
 
-              <h4 className={`text-dark dark:text-white mb-4 text-2xl font-medium opacity-0 ${showContent && 'animate-slideUpContent'}`} style={{ animationDelay: '1s' }}>Let’s connect and collaborate! 🚀</h4>
+                {animateSentence("with over 3 years of experience in", "c")}
 
-              <div className="pdf">
-                <a href={pdf} target = "_blank" className={`flex items-center justify-center gap-2 px-8 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-800 dark:hover:bg-blue-600 transition-colors opacity-0 dark:text-white hover:text-white ${showContent && 'animate-slideUpContent'}`} style={{ animationDelay: '1.2s' }}>Download CV</a>
-              </div>
+                <span className="text-green-500 dark:text-green-400">
+                  {animateWord("web", "web2")}
+                </span>
+
+                {animateSentence("and", "e")}
+
+                <span className="text-yellow-400 dark:text-yellow-300">
+                  {animateSentence("application development", "appdev")}
+                </span>
+
+                {animateSentence(". For more than 2 years, I’ve worked in teams to build", "g")}
+
+                <span className="text-purple-400 dark:text-purple-300">
+                  {animateWord("efficient", "eff")}
+                </span>
+
+                {animateSentence("and", "i")}
+
+                <span className="text-pink-500 dark:text-pink-400">
+                  {animateSentence("scalable digital solutions.", "sca")}
+                </span>
+              </>
+            </ScrollFloat>
+
+            <ScrollFloat textClassName="text-3xl font-medium text-dark dark:text-white mb-4">
+              {animateSentence("Let’s", "lets")}
+              <span className="text-blue-600 dark:text-blue-400">
+                {animateWord("connect", "con")}
+              </span>
+              {animateSentence("and", "and")}
+              <span className="text-pink-600 dark:text-pink-400">
+                {animateWord("collaborate!", "col")}
+              </span> 🚀
+            </ScrollFloat>
+
+            <div className="pdf mt-6">
+              <AnimatedContent
+                distance={150}
+                direction="veritcal"
+                reverse={false}
+                duration={1.2}
+                ease="power3.out"
+                initialOpacity={0.2}
+                animateOpacity
+                scale={1.1}
+                threshold={0.2}
+                delay={0.3}
+                scrollStart="top bottom"
+                scrollEnd="top top"
+              >
+               <a
+                href={pdf}
+                target="_blank"
+                className="flex items-center justify-center gap-2 px-8 py-3 rounded-full 
+                            bg-gradient-to-r from-blue-600 via-pink-500 to-green-400 
+                            text-white font-semibold 
+                            bg-[length:200%_200%] animate-gradient-x 
+                            shadow-lg transition-all"
+                >
+                  Download CV
+                </a>
+              </AnimatedContent>
             </div>
-            <div className="about-me sm:flex-1">
-              <img src={meow} alt="" className='w-64 float-right rounded-2xl' />
-            </div>
+          </div>
+
+          <div className="about-me sm:flex-1">
+            <GlareHover
+              glareColor="#ffffff"
+              glareOpacity={0.3}
+              glareAngle={-30}
+              glareSize={300}
+              transitionDuration={800}
+              playOnce={false}
+              className="w-64 float-right rounded-2xl"
+            >
+              <img src={meow} alt="" className="w-64 float-right rounded-2xl" />
+            </GlareHover>
           </div>
         </div>
       </div>
-      
-      {/* <div className="min-h-screen max-lg:px-4 flex flex-col items-center justify-center pt-24 bg-gradient-to-b from-white to-light-blue dark:from-gray-900 dark:to-gray-800">
-        <div className="max-w-4xl mx-auto">
-          <h1 data-aos="fade-up" className={`text-3xl dark:text-white font-semibold opacity-0 mb-4 text-center `} style={{ animationDelay: '0.3s' }}>Experience </h1>
-          <p className='text-3xl font-semibold mt-10 '>Coming Soon</p>
-        </div>
-      </div> */}
-    </>
+    </div>
   );
 };
 

@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import profile from '../assets/img/photo.png';
 import Skill from '../components/Skills';
-
+import SplitText from "../components/SplitText";
 
 
 const Home = () => {
@@ -49,7 +49,15 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-6">
             <Link 
               to="/project"
-              className={`flex items-center justify-center gap-2 px-8 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors opacity-0 ${showContent && 'animate-slideUpContent'}`}
+              className=
+                {
+                  `flex items-center justify-center gap-2 px-8 py-3 rounded-full 
+                  bg-gradient-to-r from-blue-600 via-pink-500 to-green-400 
+                  text-white font-semibold 
+                  bg-[length:200%_200%] animate-gradient-x 
+                  shadow-lg transition-all
+                  ${showContent && 'animate-slideUpContent'}`
+                }
                style={{ animationDelay: '0.8s' }}
             >
               View Projects

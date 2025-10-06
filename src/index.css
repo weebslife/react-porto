@@ -13,23 +13,18 @@
 }
 
 .sticky-image-container {
-  position: fixed;
-  top: 0;
-  right: 0;
+  position: relative; /* biar ikut layout normal */
   width: 50%;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 10;
+  height: 100%;
   display: flex;
   align-items: center;
-  /* justify-content: center; */
-  max-width: calc(100vw - 50%);
+  justify-content: center;
 }
+
 
 .sticky-image {
   position: sticky;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 100px; /* sesuaikan dengan tinggi navbar */
   padding: 2rem;
   width: 100%;
   max-width: min(500px, 100%);
@@ -46,7 +41,7 @@
   max-width: 100%;
 }
 
-.project-card {
+.` {
   display: flex;  
   align-items: center;
   width: 50%;
